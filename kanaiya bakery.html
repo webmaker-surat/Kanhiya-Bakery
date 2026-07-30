@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaniya Bakery | Freshly Baked Everyday</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: #161616;
+            --accent-gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --text-main: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --border-color: rgba(212, 175, 55, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 15px 10px 100px 10px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        /* Hero Header */
+        .hero {
+            background: linear-gradient(180deg, #241c10 0%, #161616 100%);
+            padding: 35px 20px 20px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .hero-badge {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-gold);
+        }
+
+        .hero .tagline {
+            font-size: 13px;
+            color: var(--gold-light);
+            margin-top: 8px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* Highlights Bar */
+        .highlights {
+            display: flex;
+            justify-content: space-around;
+            background: #111;
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .highlight-item span {
+            color: var(--accent-gold);
+            margin-right: 4px;
+        }
+
+        /* Search Bar */
+        .search-box {
+            padding: 15px 20px 10px 20px;
+            background: #111;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Category Filter Scroll Bar */
+        .category-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px 20px 15px 20px;
+            scrollbar-width: none;
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-chip {
+            background: #222;
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .cat-chip.active {
+            background: var(--accent-gold);
+            color: #000;
+            font-weight: 600;
+        }
+
+        /* Menu Section */
+        .menu-container {
+            padding: 10px 20px 20px 20px;
+        }
+
+        .category-title {
+            font-size: 15px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin: 20px 0 12px 0;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 6px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1c1c1c;
+            padding: 12px 14px;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .item-price {
+            font-size: 13px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* Counter Buttons */
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #111;
+            padding: 4px 8px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-qty {
+            background: none;
+            border: none;
+            color: var(--accent-gold);
+            font-size: 16px;
+            font-weight: bold;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-count {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            min-width: 16px;
+            text-align: center;
+        }
+
+        /* Fixed Footer Cart Bar */
+        .cart-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 440px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            padding: 14px 20px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            color: white;
+            text-decoration: none;
+            z-index: 100;
+            cursor: pointer;
+        }
+
+        .cart-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-items-count {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+        }
+
+        .cart-total {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .btn-order-text {
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-details {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            padding: 20px 15px;
+            background: #111;
+            border-top: 1px solid var(--border-color);
+            line-height: 1.6;
+        }
+
+        .footer-phone {
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .footer-address {
+            margin-top: 4px;
+            color: #e0e0e0;
+        }
+
+        .footer-timing {
+            margin-top: 2px;
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-badge">✨ Fresh & Pure Ingredients</div>
+            <h1>Kaniya <span>Bakery</span></h1>
+            <p class="tagline">"Agar ek baar aaoge to baar baar aate rahoge"</p>
+        </div>
+
+        <!-- Highlights Bar -->
+        <div class="highlights">
+            <div class="highlight-item"><span>✔</span> 100% Eggless Options</div>
+            <div class="highlight-item"><span>✔</span> Fresh Daily Baking</div>
+            <div class="highlight-item"><span>✔</span> Quick WhatsApp Order</div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search item (e.g. Puff, Truffle, Brown Bread)..." onkeyup="filterMenu()">
+        </div>
+
+        <!-- Category Scroll Filters -->
+        <div class="category-scroll">
+            <div class="cat-chip active" onclick="filterCategory('all', this)">All Items</div>
+            <div class="cat-chip" onclick="filterCategory('breads', this)">Breads</div>
+            <div class="cat-chip" onclick="filterCategory('cakes', this)">Cakes & Pastries</div>
+            <div class="cat-chip" onclick="filterCategory('cookies', this)">Cookies</div>
+            <div class="cat-chip" onclick="filterCategory('savories', this)">Snacks & Puffs</div>
+            <div class="cat-chip" onclick="filterCategory('rusk', this)">Toast & Rusk</div>
+            <div class="cat-chip" onclick="filterCategory('treats', this)">Muffins & Treats</div>
+        </div>
+
+        <!-- Menu Container -->
+        <div class="menu-container" id="menuList">
+
+            <!-- Category 1: Breads -->
+            <div class="category-group" data-cat="breads">
+                <div class="category-title">🍞 Bread & Regular Essentials</div>
+                <div class="menu-item" data-name="White Bread (Medium)" data-price="40">
+                    <div class="item-info"><div class="item-name">White Bread (Medium)</div><div class="item-price">₹40</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Brown Bread" data-price="50">
+                    <div class="item-info"><div class="item-name">Brown Bread</div><div class="item-price">₹50</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Atta / Wheat Bread" data-price="45">
+                    <div class="item-info"><div class="item-name">Atta / Wheat Bread</div><div class="item-price">₹45</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Multigrain Bread" data-price="60">
+                    <div class="item-info"><div class="item-name">Multigrain Bread</div><div class="item-price">₹60</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Pav (Pack of 6)" data-price="20">
+                    <div class="item-info"><div class="item-name">Pav (Pack of 6)</div><div class="item-price">₹20</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Burger Bun (2 pcs)" data-price="25">
+                    <div class="item-info"><div class="item-name">Burger Bun (2 pcs)</div><div class="item-price">₹25</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Hot Dog Bun (2 pcs)" data-price="25">
+                    <div class="item-info"><div class="item-name">Hot Dog Bun (2 pcs)</div><div class="item-price">₹25</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Fruit Bun / Sweet Bun" data-price="20">
+                    <div class="item-info"><div class="item-name">Fruit Bun / Sweet Bun</div><div class="item-price">₹20</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Garlic Bread Loaf" data-price="50">
+                    <div class="item-info"><div class="item-name">Garlic Bread Loaf</div><div class="item-price">₹50</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Pizza Base (2 pcs)" data-price="35">
+                    <div class="item-info"><div class="item-name">Pizza Base (2 pcs)</div><div class="item-price">₹35</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+            </div>
+
+            <!-- Category 2: Cakes & Pastries -->
+            <div class="category-group" data-cat="cakes">
+                <div class="category-title">🍰 Cakes & Fresh Pastries</div>
+                <div class="menu-item" data-name="Pineapple Pastry" data-price="50">
+                    <div class="item-info"><div class="item-name">Pineapple Pastry</div><div class="item-price">₹50</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Black Forest Pastry" data-price="60">
+                    <div class="item-info"><div class="item-name">Black Forest Pastry</div><div class="item-price">₹60</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Chocolate Truffle Pastry" data-price="70">
+                    <div class="item-info"><div class="item-name">Chocolate Truffle Pastry</div><div class="item-price">₹70</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Butterscotch Pastry" data-price="50">
+                    <div class="item-info"><div class="item-name">Butterscotch Pastry</div><div class="item-price">₹50</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Red Velvet Pastry" data-price="80">
+                    <div class="item-info"><div class="item-name">Red Velvet Pastry</div><div class="item-price">₹80</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Pineapple Cake (500g)" data-price="300">
+                    <div class="item-info"><div class="item-name">Pineapple Cake (500g)</div><div class="item-price">₹300</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Black Forest Cake (500g)" data-price="350">
+                    <div class="item-info"><div class="item-name">Black Forest Cake (500g)</div><div class="item-price">₹350</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Chocolate Truffle Cake (500g)" data-price="400">
+                    <div class="item-info"><div class="item-name">Chocolate Truffle Cake (500g)</div><div class="item-price">₹400</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+            </div>
+
+            <!-- Category 3: Cookies -->
+            <div class="category-group" data-cat="cookies">
+                <div class="category-title">🍪 Cookies & Biscuits</div>
+                <div class="menu-item" data-name="Atta Biscuits (250g)" data-price="70">
+                    <div class="item-info"><div class="item-name">Atta Biscuits (250g)</div><div class="item-price">₹70</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Jeera Biscuits (250g)" data-price="70">
+                    <div class="item-info"><div class="item-name">Jeera Biscuits (250g)</div><div class="item-price">₹70</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Coconut Cookies (250g)" data-price="80">
+                    <div class="item-info"><div class="item-name">Coconut Cookies (250g)</div><div class="item-price">₹80</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Butter Badam Cookies (250g)" data-price="100">
+                    <div class="item-info"><div class="item-name">Butter Badam Cookies (250g)</div><div class="item-price">₹100</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Chocolate Chip Cookies (250g)" data-price="95">
+                    <div class="item-info"><div class="item-name">Chocolate Chip Cookies (250g)</div><div class="item-price">₹95</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+            </div>
+
+            <!-- Category 4: Savories & Puffs -->
+            <div class="category-group" data-cat="savories">
+                <div class="category-title">🥐 Bakery Snacks & Puffs</div>
+                <div class="menu-item" data-name="Veg Patties / Veg Puff" data-price="20">
+                    <div class="item-info"><div class="item-name">Veg Patties / Veg Puff</div><div class="item-price">₹20</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Paneer Patties / Puff" data-price="30">
+                    <div class="item-info"><div class="item-name">Paneer Patties / Puff</div><div class="item-price">₹30</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Cream Roll" data-price="15">
+                    <div class="item-info"><div class="item-name">Cream Roll</div><div class="item-price">₹15</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Bread Pizza" data-price="35">
+                    <div class="item-info"><div class="item-name">Bread Pizza</div><div class="item-price">₹35</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Cheese Garlic Bun" data-price="40">
+                    <div class="item-info"><div class="item-name">Cheese Garlic Bun</div><div class="item-price">₹40</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+            </div>
+
+            <!-- Category 5: Rusk & Dry Snacks -->
+            <div class="category-group" data-cat="rusk">
+                <div class="category-title">🥖 Toast, Rusk & Dry Snacks</div>
+                <div class="menu-item" data-name="Milk Rusk / Suji Rusk (250g)" data-price="50">
+                    <div class="item-info"><div class="item-name">Milk Rusk / Suji Rusk (250g)</div><div class="item-price">₹50</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Plain Cake Rusk (250g)" data-price="70">
+                    <div class="item-info"><div class="item-name">Plain Cake Rusk (250g)</div><div class="item-price">₹70</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Butter Khari (250g)" data-price="60">
+                    <div class="item-info"><div class="item-name">Butter Khari (250g)</div><div class="item-price">₹60</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+            </div>
+
+            <!-- Category 6: Muffins & Treats -->
+            <div class="category-group" data-cat="treats">
+                <div class="category-title">🧁 Muffins & Treats</div>
+                <div class="menu-item" data-name="Chocolate Muffin" data-price="35">
+                    <div class="item-info"><div class="item-name">Chocolate Muffin</div><div class="item-price">₹35</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Chocolate Doughnut" data-price="45">
+                    <div class="item-info"><div class="item-name">Chocolate Doughnut</div><div class="item-price">₹45</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+                <div class="menu-item" data-name="Choco Lava Cake" data-price="60">
+                    <div class="item-info"><div class="item-name">Choco Lava Cake</div><div class="item-price">₹60</div></div>
+                    <div class="item-actions"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Section -->
+        <div class="footer-details">
+            <p class="footer-phone">📞 Contact: +91 9099770022</p>
+            <p class="footer-address">📍 Antilia Skyline, Near Variyav Fire Station, Surat</p>
+            <p class="footer-timing">⏰ Subah 10:00 AM se Raat 9:00 PM</p>
+            <p style="margin-top: 10px; font-size: 10px; color: #555;">Kaniya Bakery • Fresh Quality Guaranteed</p>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Cart Bar -->
+    <div class="cart-bar" id="cartBar" style="display: none;" onclick="sendWhatsAppOrder()">
+        <div class="cart-info">
+            <span class="cart-items-count" id="totalItemsText">0 ITEMS SELECTED</span>
+            <span class="cart-total" id="totalPriceText">Total: ₹0</span>
+        </div>
+        <div class="btn-order-text">
+            Order on WhatsApp 📲
+        </div>
+    </div>
+
+    <script>
+        let cart = {};
+
+        function updateQty(btn, change) {
+            const menuItem = btn.closest('.menu-item');
+            const itemName = menuItem.getAttribute('data-name');
+            const itemPrice = parseInt(menuItem.getAttribute('data-price'));
+            const countSpan = menuItem.querySelector('.qty-count');
+
+            let currentQty = cart[itemName] ? cart[itemName].qty : 0;
+            currentQty += change;
+
+            if (currentQty <= 0) {
+                currentQty = 0;
+                delete cart[itemName];
+            } else {
+                cart[itemName] = { price: itemPrice, qty: currentQty };
+            }
+
+            countSpan.innerText = currentQty;
+            updateCartBar();
+        }
+
+        function updateCartBar() {
+            let totalItems = 0;
+            let totalPrice = 0;
+
+            for (let item in cart) {
+                totalItems += cart[item].qty;
+                totalPrice += cart[item].price * cart[item].qty;
+            }
+
+            const cartBar = document.getElementById('cartBar');
+            if (totalItems > 0) {
+                cartBar.style.display = 'flex';
+                document.getElementById('totalItemsText').innerText = totalItems + ' ITEM(S) SELECTED';
+                document.getElementById('totalPriceText').innerText = 'Total: ₹' + totalPrice;
+            } else {
+                cartBar.style.display = 'none';
+            }
+        }
+
+        function sendWhatsAppOrder() {
+            if (Object.keys(cart).length === 0) return;
+
+            let message = "Namaste Kaniya Bakery! Mujhe ye items order karne hain:\n\n";
+            let grandTotal = 0;
+
+            for (let item in cart) {
+                let subtotal = cart[item].price * cart[item].qty;
+                grandTotal += subtotal;
+                message += `• ${item} x ${cart[item].qty} = ₹${subtotal}\n`;
+            }
+
+            message += `\n*Total Amount: ₹${grandTotal}*`;
+            
+            /* Target Phone Number */
+            let phoneNumber = "919099770022"; 
+            let url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function filterCategory(category, chip) {
+            document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+
+            const groups = document.querySelectorAll('.category-group');
+            groups.forEach(group => {
+                if (category === 'all' || group.getAttribute('data-cat') === category) {
+                    group.style.display = 'block';
+                } else {
+                    group.style.display = 'none';
+                }
+            });
+        }
+
+        function filterMenu() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let items = document.querySelectorAll('.menu-item');
+
+            items.forEach(item => {
+                let text = item.getAttribute('data-name').toLowerCase();
+                if (text.includes(input)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
